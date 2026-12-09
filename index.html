@@ -1582,9 +1582,8 @@ window.HERO_MESSAGES=[
       },fallback);
     }catch(e){failed()}
   }
-  /* All four cards share this one trigger: whichever card the visitor opens first rings the bell, once per page load.
-     No card has exclusive control; closing and reopening (any card) never replays it. */
-  sec.addEventListener('cn:open',function(){ring(false)});
+  /* Your Name (index 0) rings every time it is opened; the other three cards share a single once-per-visit bell */
+  sec.addEventListener('cn:open',function(e){ring(!!(e.detail&&e.detail.index===0))});
   /* prepare the bell while the browser is idle (keeps the first paint and early scrolling free of base64 decoding) */
   (window.requestIdleCallback||function(f){setTimeout(f,1500)})(prepare,{timeout:4000});
 })();
